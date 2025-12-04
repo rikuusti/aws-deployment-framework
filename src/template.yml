@@ -854,9 +854,9 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "BackoffRate": 2,
-                  "MaxAttempts": 6
+                  "IntervalSeconds": 5,
+                  "BackoffRate": 2.5,
+                  "MaxAttempts": 10
                 }
               ],
               "Next": "ConfigureAccountTags"
@@ -878,13 +878,13 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "BackoffRate": 2,
-                  "MaxAttempts": 6
+                  "IntervalSeconds": 5,
+                  "BackoffRate": 2.5,
+                  "MaxAttempts": 10
                 }
               ],
               "Next": "WaitFor10Seconds"
-            },
+            }
             "WaitFor10Seconds": {
               "Type": "Wait",
               "Seconds": 10,
@@ -907,13 +907,13 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "BackoffRate": 2,
-                  "MaxAttempts": 6
+                  "IntervalSeconds": 5,
+                  "BackoffRate": 2.5,
+                  "MaxAttempts": 10
                 }
               ],
               "Next": "EnableBootstrappingJumpRole"
-            },
+            }
             "EnableBootstrappingJumpRole": {
               "Type": "Task",
               "Resource": "${JumpRoleApplication.Outputs.ManagerFunctionArn}",
@@ -955,9 +955,9 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "MaxAttempts": 6,
-                  "BackoffRate": 2
+                  "IntervalSeconds": 5,
+                  "MaxAttempts": 10,
+                  "BackoffRate": 2.5
                 }
               ],
               "Next": "AreRegionsConfigured"
@@ -995,13 +995,13 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "BackoffRate": 2,
-                  "MaxAttempts": 6
+                  "IntervalSeconds": 5,
+                  "BackoffRate": 2.5,
+                  "MaxAttempts": 10
                 }
               ],
               "Next": "ConfigureAccountOU"
-            },
+            }
             "ConfigureAccountOU": {
               "Type": "Task",
               "Resource": "${AccountOUConfigFunction.Arn}",
@@ -1019,13 +1019,13 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "BackoffRate": 2,
-                  "MaxAttempts": 6
+                  "IntervalSeconds": 5,
+                  "BackoffRate": 2.5,
+                  "MaxAttempts": 10
                 }
               ],
               "Next": "DeleteDefaultVPCChoice"
-            },
+            }
             "DeleteDefaultVPCChoice": {
               "Type": "Choice",
               "Choices": [
@@ -1054,13 +1054,13 @@ Resources:
                     "Lambda.SdkClientException",
                     "Lambda.TooManyRequestsException"
                   ],
-                  "IntervalSeconds": 2,
-                  "BackoffRate": 2,
-                  "MaxAttempts": 6
+                  "IntervalSeconds": 5,
+                  "BackoffRate": 2.5,
+                  "MaxAttempts": 10
                 }
               ],
               "Next": "DeleteDefaultVPCMap"
-            },
+            }
             "DeleteDefaultVPCMap": {
               "Type": "Map",
               "Next": "Success",
@@ -1083,9 +1083,9 @@ Resources:
                             "Lambda.SdkClientException",
                             "Lambda.TooManyRequestsException"
                           ],
-                          "IntervalSeconds": 2,
-                          "MaxAttempts": 6,
-                          "BackoffRate": 2
+                          "IntervalSeconds": 4,
+                          "MaxAttempts": 10,
+                          "BackoffRate": 2.5
                         }
                       ],
                       "End": true
@@ -1093,7 +1093,7 @@ Resources:
                   }
                 },
                 "ItemsPath": "$.default_regions",
-                "MaxConcurrency": 20,
+                "MaxConcurrency": 5,
                 "Parameters": {
                   "region.$": "$$.Map.Item.Value",
                   "account_id.$": "$.account_id"
